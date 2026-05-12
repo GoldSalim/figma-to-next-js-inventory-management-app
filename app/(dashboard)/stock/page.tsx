@@ -1,0 +1,103 @@
+"use client";
+
+import React from "react";
+import { Search, Calendar, ChevronDown, Plus } from "lucide-react";
+
+const stockData = [
+  { id: "#7676", product: "Inverter", category: "cat1", channel: "Store name", instruction: "Stock adjustment", items: "80/100", status: "Completed" },
+  { id: "#7676", product: "Battery", category: "cat2", channel: "Store name", instruction: "", items: "80/100", status: "Pending" },
+  { id: "#7676", product: "Generator", category: "cat2", channel: "Store name", instruction: "Stock adjustment", items: "80/100", status: "Completed" },
+  { id: "#7676", product: "Charger", category: "cat3", channel: "Store name", instruction: "Stock adjustment", items: "80/100", status: "Completed" },
+  { id: "#7676", product: "Power", category: "cat4", channel: "Store name", instruction: "", items: "80/100", status: "Completed" },
+];
+
+export default function InStockTable() {
+  return (
+    <div className="min-h-screen bg-[#f3f4f6] p-4 md:p-10 font-sans">
+      <div className="max-w-[1100px] mx-auto bg-white rounded-sm shadow-sm border border-gray-100 pb-12">
+        
+        {/* --- HEADER --- */}
+        <div className="flex justify-between items-center p-6 border-b border-gray-100">
+          <h1 className="text-2xl font-semibold text-[#3b82f6]">In stock</h1>
+          <button className="bg-[#3b82f6] hover:bg-[#2563eb] text-white px-4 py-2 rounded flex items-center text-sm font-medium transition-colors">
+            <Plus className="w-4 h-4 mr-2" />
+            New Stock
+          </button>
+        </div>
+
+        {/* --- FILTERS --- */}
+        <div className="flex justify-between items-center px-6 py-6">
+          <div className="relative w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Quick search"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-blue-400"
+            />
+          </div>
+
+          <div className="flex items-center space-x-3">
+            <button className="p-2 border border-gray-200 rounded hover:bg-gray-50 transition-colors">
+              <Calendar className="w-5 h-5 text-gray-600" />
+            </button>
+            <div className="relative">
+              <select className="appearance-none bg-white border border-gray-200 text-gray-700 py-2 pl-4 pr-10 rounded text-sm focus:outline-none">
+                <option>Status</option>
+              </select>
+              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+            </div>
+          </div>
+        </div>
+
+        {/* --- TABLE --- */}
+        <div className="overflow-x-auto px-4">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-y border-gray-800 text-[14px] text-gray-900 font-medium">
+                <th className="py-4 px-2 w-10 text-center">
+                  <input type="checkbox" className="w-4 h-4 rounded border-gray-300 accent-blue-500" />
+                </th>
+                <th className="py-4 px-2">order ID</th>
+                <th className="py-4 px-2">Product</th>
+                <th className="py-4 px-2 text-center">Category</th>
+                <th className="py-4 px-2 text-center">Sales channel</th>
+                <th className="py-4 px-2 text-center">Instruction</th>
+                <th className="py-4 px-2 text-center">Items</th>
+                <th className="py-4 px-2 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody className="text-[13px] text-gray-700">
+              {stockData.map((row, i) => (
+                <tr key={i} className="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+                  <td className="py-4 px-2 text-center">
+                    <input type="checkbox" className="w-4 h-4 rounded border-gray-300 accent-blue-500" />
+                  </td>
+                  <td className="py-4 px-2">{row.id}</td>
+                  <td className="py-4 px-2">{row.product}</td>
+                  <td className="py-4 px-2 text-center">{row.category}</td>
+                  <td className="py-4 px-2 text-center">{row.channel}</td>
+                  <td className="py-4 px-2 text-center italic text-gray-600">{row.instruction}</td>
+                  <td className="py-4 px-2 text-center">{row.items}</td>
+                  <td className="py-4 px-2">
+                    <div className="flex justify-center">
+                      <span
+                        className={`w-32 py-1.5 rounded-full text-center font-medium ${
+                          row.status === "Completed"
+                            ? "bg-[#52c488] text-white"
+                            : "bg-[#bdec74] text-[#4d6a1b]"
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  );
+}
